@@ -2,6 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M6HCDDBX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <title>Sourdough Bread & Baked Goods Menu | Cassidy's Reserve</title>
 <meta name="description" content="Explore the Cassidy's Reserve menu of artisan sourdough bread and specialty baked goods made with carefully selected ingredients.">
 <meta name="robots" content="index, follow">
@@ -166,32 +172,35 @@ const MENU = [
     note: "Per loaf",
     items: [
       { name: "Plain Sourdough", price: 10, image: "images/plain-sourdough.jpeg" },
-      { name: "Jalapeño Cheddar", price: 13, image: "" },
+      { name: "Jalapeño Cheddar", price: 13, image: "images/jalapenocheddar.jpeg" },
       { name: "Blueberry Lemon", price: 13, image: "images/blueberryloaf.jpeg" },
-      { name: "Pumpkin Spice", price: 13, image: "" },
-      { name: "Banana", price: 13, image: "" }
+      { name: "Pumpkin Spice", price: 13, image: "images/pumpkinspice.jpg" },
+      { name: "Banana", price: 13, image: "images/banana.jpg" },
+      { name: "Cafe Mocha", price: 13, image: "images/mochaloaf.jpg" }
+
     ]
   },
+
+    {
+    title: "Baked Goods",
+    items: [
+      { name: "Banana Walnut Muffin", price: 4, image: "images/bananawalnutmuffin.jpeg" },
+      { name: "Kathy's Cordials (Cherry Nut Bread Muffins)", price: 4, image: "images/kathyscherrynutmuffin.jpeg" },
+      { name: "Fudgy Brownies (Single)", price: 5, image: "images/browniessingle.jpeg" },
+      { name: "Cinnamon Rolls", price: 6, image: "images/cinnamonroll2.jpeg" },
+      { name: "Chocolate Chunk Sourdough Cookies", price: 2, image: "images/chocolatechunkcookie.jpeg" }
+    ]
+  },
+
   {
     title: "Specialty",
     items: [
       { name: "Homemade Pasta", price: 7, image: "" },
       { name: "Dubai Pistachio Granola", price: 6, image: "" },
       { name: "Italian Style Organic Sourdough Croutons", price: 6, image: "" },
-      { name: "Test Item", price: 0.50, image: "" }
-    ]
-  },
-  {
-    title: "Baked Goods",
-    items: [
-      { name: "Banana Walnut Muffin", price: 4, image: "images/bananawalnutmuffin.jpeg" },
-      { name: "Cherry Nut Bread Muffins", price: 4, image: "" },
-      { name: "Chocolate Cake", price: 5, image: "" },
-      { name: "Fudgy Brownies", price: 5, image: "images/goldbrownies.jpeg" },
-      { name: "Cinnamon Rolls", price: 6, image: "images/cinnamonroll.jpeg" },
-      { name: "Chocolate Chunk Sourdough Cookies", price: 2, image: "images/chocolatechunkcookie.jpeg" }
     ]
   }
+
 ];
 
 const STORAGE_KEY = "cassidys-reserve-cart-v1";

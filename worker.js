@@ -12,9 +12,10 @@ const PRODUCTS = {
   "Cherry Nut Bread Muffins": 400,
   "Chocolate Cake": 500,
   "Fudgy Brownies": 500,
+    "Fudgy Brownies Pan": 2500,
+
   "Cinnamon Rolls": 600,
-  "Chocolate Chunk Sourdough Cookies": 200,
-  "Test Item": 50
+  "Chocolate Chunk Sourdough Cookies": 200
 };
 
 function json(data, status = 200) {
