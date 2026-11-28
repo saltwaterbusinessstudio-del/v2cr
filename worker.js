@@ -1,21 +1,59 @@
 
 const PRODUCTS = {
+  // Seasonal
+  "Artisanal Hot Cocoa": 800,
+  "Candied Pecans": 1000,
+
+  "Beauty Berry Jelly (4 oz)": 600,
+  "Beauty Berry Jelly (8 oz)": 1000,
+  "Christmas Jam (4 oz)": 600,
+  "Christmas Jam (8 oz)": 1000,
+  "Sugarfire Jelly (4 oz)": 600,
+  "Sugarfire Jelly (8 oz)": 1000,
+  "Roselle Jelly (4 oz)": 600,
+  "Roselle Jelly (8 oz)": 1000,
+
+  "Pumpkin Spice Latte Simmer Pot - Mini": 400,
+  "Pumpkin Spice Latte Simmer Pot - Regular": 800,
+  "Winter Berry Blend Simmer Pot - Mini": 400,
+  "Winter Berry Blend Simmer Pot - Regular": 800,
+  "Apple Orchid Simmer Pot - Mini": 400,
+  "Apple Orchid Simmer Pot - Regular": 800,
+
+  "Christmas Cake Flight (Peppermint Chocolate Chip, Banana Eggnog, Gingerbread)": 1500,
+
+  // Organic Sourdough Bread
   "Plain Sourdough": 1000,
   "Jalapeño Cheddar": 1300,
   "Blueberry Lemon": 1300,
   "Pumpkin Spice": 1300,
   "Banana": 1300,
+  "Cafe Mocha": 1300,
+
+  // Baked Goods
+  "Banana Walnut Muffin": 400,
+  "Kathy's Cordials (Cherry Nut Bread Muffins)": 400,
+  "Fudgy Brownies (Single)": 500,
+  "Fudgy Brownies Pan": 2500,
+  "Cinnamon Rolls": 600,
+  "Chocolate Chunk Sourdough Cookies": 300,
+  "Jumbo English Muffins (4)": 1000,
+
+  // Specialty
   "Homemade Pasta": 700,
   "Dubai Pistachio Granola": 600,
   "Italian Style Organic Sourdough Croutons": 600,
-  "Banana Walnut Muffin": 400,
+
+  // Mixes
+  "Double Apple Pancake Mix": 800,
+  "Sourdough Pancake Mix": 800,
+  "Sourdough Brownie Mix": 800,
+  "Sourdough Walnut Brownie Mix": 800,
+
+  // Legacy names for older saved carts
   "Cherry Nut Bread Muffins": 400,
   "Chocolate Cake": 500,
-  "Fudgy Brownies": 500,
-    "Fudgy Brownies Pan": 2500,
-
-  "Cinnamon Rolls": 600,
-  "Chocolate Chunk Sourdough Cookies": 200
+  "Fudgy Brownies": 500
 };
 
 function json(data, status = 200) {
@@ -133,17 +171,19 @@ params.set(
 
         for (const [index, item] of cart.entries()) {
           const productName = item?.name;
-          const price = PRODUCTS[productName];
-          const quantity = Number(item?.quantity);
+const quantity = Number(item?.quantity);
 
-          if (
-            !price ||
-            !Number.isInteger(quantity) ||
-            quantity < 1 ||
-            quantity > 50
-          ) {
-            return json({ error: "A cart item is invalid." }, 400);
-          }
+if (
+  typeof productName !== "string" ||
+  !Object.hasOwn(PRODUCTS, productName) ||
+  !Number.isInteger(quantity) ||
+  quantity < 1 ||
+  quantity > 50
+) {
+  return json({ error: "A cart item is invalid." }, 400);
+}
+
+const price = PRODUCTS[productName];
 
           params.set(
             `line_items[${index}][price_data][currency]`, "usd"

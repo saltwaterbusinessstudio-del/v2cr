@@ -168,6 +168,78 @@
 <script>
 const MENU = [
   {
+    title: "Seasonal",
+    items: [
+      { name: "Artisanal Hot Cocoa", price: 8, image: "" },
+      { name: "Candied Pecans", price: 10, image: "" },
+
+      {
+        name: "Beauty Berry Jelly",
+        image: "",
+        variants: [
+          { name: "4 oz", price: 6 },
+          { name: "8 oz", price: 10 }
+        ]
+      },
+      {
+        name: "Christmas Jam",
+        image: "",
+        variants: [
+          { name: "4 oz", price: 6 },
+          { name: "8 oz", price: 10 }
+        ]
+      },
+      {
+        name: "Sugarfire Jelly",
+        image: "",
+        variants: [
+          { name: "4 oz", price: 6 },
+          { name: "8 oz", price: 10 }
+        ]
+      },
+      {
+        name: "Roselle Jelly",
+        image: "",
+        variants: [
+          { name: "4 oz", price: 6 },
+          { name: "8 oz", price: 10 }
+        ]
+      },
+
+      
+            {
+        name: "Pumpkin Spice Latte Simmer Pot",
+        image: "",
+        variants: [
+          { name: "Mini", price: 4 },
+          { name: "Regular", price: 8 }
+        ]
+      },
+
+                  {
+        name: "Winter Berry Blend Simmer Pot",
+        image: "",
+        variants: [
+          { name: "Mini", price: 4 },
+          { name: "Regular", price: 8 }
+        ]
+      },
+
+                        {
+        name: "Apple Orchid Simmer Pot",
+        image: "",
+        variants: [
+          { name: "Mini", price: 4 },
+          { name: "Regular", price: 8 }
+        ]
+      },
+
+
+      { name: "Christmas Cake Flight (Peppermint Chocolate Chip, Banana Eggnog, Gingerbread)", price: 15, image: "" }
+    ]
+  },
+
+  {
     title: "Organic Sourdough Bread",
     note: "Per loaf",
     items: [
@@ -177,18 +249,18 @@ const MENU = [
       { name: "Pumpkin Spice", price: 13, image: "images/pumpkinspice.jpg" },
       { name: "Banana", price: 13, image: "images/banana.jpg" },
       { name: "Cafe Mocha", price: 13, image: "images/mochaloaf.jpg" }
-
     ]
   },
 
-    {
+  {
     title: "Baked Goods",
     items: [
       { name: "Banana Walnut Muffin", price: 4, image: "images/bananawalnutmuffin.jpeg" },
       { name: "Kathy's Cordials (Cherry Nut Bread Muffins)", price: 4, image: "images/kathyscherrynutmuffin.jpeg" },
       { name: "Fudgy Brownies (Single)", price: 5, image: "images/browniessingle.jpeg" },
       { name: "Cinnamon Rolls", price: 6, image: "images/cinnamonroll2.jpeg" },
-      { name: "Chocolate Chunk Sourdough Cookies", price: 2, image: "images/chocolatechunkcookie.jpeg" }
+      { name: "Chocolate Chunk Sourdough Cookies", price: 3, image: "images/chocolatechunkcookie.jpeg" },
+      { name: "Jumbo English Muffins (4)", price: 10, image: "" }
     ]
   },
 
@@ -197,10 +269,20 @@ const MENU = [
     items: [
       { name: "Homemade Pasta", price: 7, image: "" },
       { name: "Dubai Pistachio Granola", price: 6, image: "" },
-      { name: "Italian Style Organic Sourdough Croutons", price: 6, image: "" },
+      { name: "Italian Style Organic Sourdough Croutons", price: 6, image: "" }
+    ]
+  },
+
+  {
+    title: "Mixes",
+    note: "Per bag",
+    items: [
+      { name: "Double Apple Pancake Mix", price: 8, image: "" },
+      { name: "Sourdough Pancake Mix", price: 8, image: "" },
+      { name: "Sourdough Brownie Mix", price: 8, image: "" },
+      { name: "Sourdough Walnut Brownie Mix", price: 8, image: "" }
     ]
   }
-
 ];
 
 const STORAGE_KEY = "cassidys-reserve-cart-v1";
@@ -215,7 +297,27 @@ const previewTotal = document.getElementById("cart-preview-total");
 
 const products = new Map(
   MENU.flatMap(category =>
-    category.items.map(item => [item.name, item])
+    category.items.flatMap(item => {
+      if (item.variants) {
+        return item.variants.map(variant => {
+          // Keep the same cart item names used by the old separate jelly cards.
+          const cartName = `${item.name} (${variant.name})`;
+
+          return [
+            cartName,
+            {
+              ...item,
+              name: cartName,
+              baseName: item.name,
+              variantName: variant.name,
+              price: variant.price
+            }
+          ];
+        });
+      }
+
+      return [[item.name, item]];
+    })
   )
 );
 
@@ -314,8 +416,22 @@ function renderMenu() {
             <div class="info">
               <div class="line">
                 <h3 class="name">${esc(item.name)}</h3>
-                <span class="price">${money(item.price)}</span>
+                <span class="price">${item.variants
+                  ? `From ${money(Math.min(...item.variants.map(variant => variant.price)))}`
+                  : money(item.price)}</span>
               </div>
+
+              ${item.variants
+                ? `<label class="variant-label">
+                    Size
+                    <select class="variant-select" data-variant-for="${esc(item.name)}">
+                      ${item.variants.map(variant => {
+                        const cartName = `${item.name} (${variant.name})`;
+                        return `<option value="${esc(cartName)}">${esc(variant.name)} — ${money(variant.price)}</option>`;
+                      }).join("")}
+                    </select>
+                  </label>`
+                : ""}
 
               <button
                 type="button"
@@ -421,7 +537,20 @@ document.addEventListener("click", event => {
   const removeButton = event.target.closest("[data-remove]");
 
   if (addButton) {
-    const name = addButton.dataset.add;
+    const baseName = addButton.dataset.add;
+    const baseItem = MENU.flatMap(category => category.items)
+      .find(item => item.name === baseName);
+
+    let name = baseName;
+
+    // For products with sizes, use the selected variant's cart name and price.
+    if (baseItem?.variants) {
+      const selector = [...root.querySelectorAll("[data-variant-for]")]
+        .find(select => select.dataset.variantFor === baseName);
+
+      name = selector?.value || `${baseName} (${baseItem.variants[0].name})`;
+    }
+
     const current = cart.get(name) || 0;
 
     if (!products.has(name) || current >= 50) {
@@ -479,6 +608,11 @@ function showToast(message) {
   }
 
   toast.textContent = message;
+
+
+
+
+
   toast.classList.add("is-visible");
 
   clearTimeout(toastTimer);

@@ -404,23 +404,85 @@
   <script>
     const CART_STORAGE_KEY = "cassidys-reserve-cart-v1";
 
-    const CART_PRODUCTS = {
-      "Plain Sourdough": { price: 10, image: "images/plain-sourdough.jpeg" },
-      "Jalapeño Cheddar": { price: 13, image: "" },
-      "Blueberry Lemon": { price: 13, image: "images/blueberryloaf.jpeg" },
-      "Pumpkin Spice": { price: 13, image: "" },
-      "Banana": { price: 13, image: "" },
-      "Homemade Pasta": { price: 7, image: "" },
-      "Dubai Pistachio Granola": { price: 6, image: "" },
-      "Italian Style Organic Sourdough Croutons": { price: 6, image: "" },
-      "Banana Walnut Muffin": { price: 4, image: "images/bananawalnutmuffin.jpeg" },
-      "Cherry Nut Bread Muffins": { price: 4, image: "" },
-      "Chocolate Cake": { price: 5, image: "" },
-      "Fudgy Brownies": { price: 5, image: "images/goldbrownies.jpeg" },
-      "Cinnamon Rolls": { price: 6, image: "images/cinnamonroll.jpeg" },
-      "Chocolate Chunk Sourdough Cookies": { price: 2, image: "images/chocolatechunkcookie.jpeg" },
-      "Test Item": { price: 0.50, image: "" }
-    };
+const CART_PRODUCTS = {
+  // Seasonal
+  "Artisanal Hot Cocoa": { price: 8, image: "" },
+  "Candied Pecans": { price: 10, image: "" },
+
+  "Beauty Berry Jelly (4 oz)": { price: 6, image: "" },
+  "Beauty Berry Jelly (8 oz)": { price: 10, image: "" },
+
+  "Christmas Jam (4 oz)": { price: 6, image: "" },
+  "Christmas Jam (8 oz)": { price: 10, image: "" },
+
+  "Sugarfire Jelly (4 oz)": { price: 6, image: "" },
+  "Sugarfire Jelly (8 oz)": { price: 10, image: "" },
+
+  "Roselle Jelly (4 oz)": { price: 6, image: "" },
+  "Roselle Jelly (8 oz)": { price: 10, image: "" },
+
+  "Pumpkin Spice Latte Simmer Pot - Mini": { price: 4, image: "" },
+  "Pumpkin Spice Latte Simmer Pot - Regular": { price: 8, image: "" },
+
+  "Winter Berry Blend Simmer Pot - Mini": { price: 4, image: "" },
+  "Winter Berry Blend Simmer Pot - Regular": { price: 8, image: "" },
+
+  "Apple Orchid Simmer Pot - Mini": { price: 4, image: "" },
+  "Apple Orchid Simmer Pot - Regular": { price: 8, image: "" },
+
+  "Christmas Cake Flight (Peppermint Chocolate Chip, Banana Eggnog, Gingerbread)": {
+    price: 15,
+    image: ""
+  },
+
+  // Organic Sourdough Bread
+  "Plain Sourdough": { price: 10, image: "images/plain-sourdough.jpeg" },
+  "Jalapeño Cheddar": { price: 13, image: "images/jalapenocheddar.jpeg" },
+  "Blueberry Lemon": { price: 13, image: "images/blueberryloaf.jpeg" },
+  "Pumpkin Spice": { price: 13, image: "images/pumpkinspice.jpg" },
+  "Banana": { price: 13, image: "images/banana.jpg" },
+  "Cafe Mocha": { price: 13, image: "images/mochaloaf.jpg" },
+
+  // Baked Goods
+  "Banana Walnut Muffin": {
+    price: 4,
+    image: "images/bananawalnutmuffin.jpeg"
+  },
+  "Kathy's Cordials (Cherry Nut Bread Muffins)": {
+    price: 4,
+    image: "images/kathyscherrynutmuffin.jpeg"
+  },
+  "Fudgy Brownies (Single)": {
+    price: 5,
+    image: "images/browniessingle.jpeg"
+  },
+  "Cinnamon Rolls": {
+    price: 6,
+    image: "images/cinnamonroll2.jpeg"
+  },
+  "Chocolate Chunk Sourdough Cookies": {
+    price: 3,
+    image: "images/chocolatechunkcookie.jpeg"
+  },
+  "Jumbo English Muffins (4)": { price: 10, image: "" },
+
+  // Specialty
+  "Homemade Pasta": { price: 7, image: "" },
+  "Dubai Pistachio Granola": { price: 6, image: "" },
+  "Italian Style Organic Sourdough Croutons": { price: 6, image: "" },
+
+  // Mixes
+  "Double Apple Pancake Mix": { price: 8, image: "" },
+  "Sourdough Pancake Mix": { price: 8, image: "" },
+  "Sourdough Brownie Mix": { price: 8, image: "" },
+  "Sourdough Walnut Brownie Mix": { price: 8, image: "" },
+
+  // Legacy names: preserve recognition of older saved carts
+  "Cherry Nut Bread Muffins": { price: 4, image: "" },
+  "Chocolate Cake": { price: 5, image: "" },
+  "Fudgy Brownies": { price: 5, image: "images/goldbrownies.jpeg" },
+  "Test Item": { price: 0.50, image: "" }
+};
 
     const itemsHost = document.getElementById("cart-page-items");
     const countHost = document.getElementById("cart-page-count");

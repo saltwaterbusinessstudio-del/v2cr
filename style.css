@@ -1227,3 +1227,17 @@ a.btn.cart-view-button:visited {
 a.btn.cart-view-button:hover {
   color: #fff;
 }
+.product-grid .menu-item select {
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--charcoal);
+  font: .9rem var(--sans);
+  cursor: pointer;
+}
+
+.product-grid .menu-item select:focus {
+  outline: 2px solid var(--wheat);
+  outline-offset: 2px;
+}
