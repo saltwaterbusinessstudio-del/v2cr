@@ -20,7 +20,7 @@ const PRODUCTS = {
   "Apple Orchid Simmer Pot - Mini": 400,
   "Apple Orchid Simmer Pot - Regular": 800,
 
-  "Christmas Cake Flight (Peppermint Chocolate Chip, Banana Eggnog, Gingerbread)": 1500,
+  "Christmas Cake Flight (Peppermint Chocolate Chip, Banana Eggnog, Gingerbread)": 2400,
 
   // Organic Sourdough Bread
   "Plain Sourdough": 1000,
