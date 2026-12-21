@@ -36,7 +36,8 @@ const PRODUCTS = {
   "Fudgy Brownies (Single)": 500,
   "Fudgy Brownies Pan": 2500,
   "Cinnamon Rolls": 600,
-  "Chocolate Chunk Sourdough Cookies": 300,
+  "Chocolate Chunk Sourdough Cookies": 400,
+  "Brown Butter Chocolate Chunk Espresso Cookie (not sourdough)": 400,
   "Jumbo English Muffins (4)": 1000,
 
   // Specialty
